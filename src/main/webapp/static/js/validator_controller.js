@@ -42,7 +42,7 @@ angular
 						},									
 					];
 					
-					$scope.selectedValidationType = $scope.validationTypes[1]; // default to cures update as of Jan 2021
+                                    $scope.selectedValidationType = $scope.validationTypes[1]; // default to cures update as of Jan 2021
 					
 					$scope.severityLevels = [
 						{ name: 'INFO' },
@@ -63,7 +63,17 @@ angular
 					$scope.objectives = [];
 					$scope.referenceFileNames = [];
 					
-					self.toggleMessageType(); // populate from w/e our default is w/o having to click sender or receiver
+                                    $scope.$watch('selectedValidationType', function(newValidationType, previousValidationType) {
+                                            if (!newValidationType || !previousValidationType) {
+                                                    return;
+                                            }
+
+                                            if (newValidationType !== previousValidationType) {
+                                                    toggleMessageType();
+                                            }
+                                    });
+
+                                    self.toggleMessageType(); // populate from w/e our default is w/o having to click sender or receiver
 
 					function validate() {
 						if ($scope.validationModel.file) {
@@ -623,28 +633,28 @@ angular
 					function toggleMessageType() {
 						$scope.objectives = [];
 						$scope.referenceFileNames = [];
-						if ($scope.selectedValidationType.ccdaType = 'cures') {
+                                               if ($scope.selectedValidationType.ccdaType === 'cures') {
 							// cures update
 							if ($scope.radioModel == 'sender') {
 								getTestDocuments(senderCuresGitHubUrl);
 							} else {
 								getTestDocuments(receiverCuresGitHubUrl);
 							}	
-						} else if ($scope.selectedValidationType.ccdaType = 'svap') {
+                                               } else if ($scope.selectedValidationType.ccdaType === 'svap') {
 							// svap 2022 (uscdi v2)
 							if ($scope.radioModel == 'sender') {
 								getTestDocuments(senderSvap2022GitHubUrl);
 							} else {
 								getTestDocuments(receiverSvap2022GitHubUrl);
 							}		
-						} else if ($scope.selectedValidationType.ccdaType = 'uscdiv3') {
+                                               } else if ($scope.selectedValidationType.ccdaType === 'uscdiv3') {
 							// svap 2023 (uscdi v3)
 							if ($scope.radioModel == 'sender') {
 								getTestDocuments(senderSvap2023GitHubUrl);
 							} else {
 								getTestDocuments(receiverSvap2023GitHubUrl);
 							}	
-						} else if ($scope.selectedValidationType.ccdaType = 'uscdiv4') {
+                                               } else if ($scope.selectedValidationType.ccdaType === 'uscdiv4') {
 							// uscdi v4 (uscdi v4)
 							if ($scope.radioModel == 'sender') {
 								getTestDocuments(senderUscdiv4GitHubUrl);
